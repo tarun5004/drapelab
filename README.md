@@ -41,3 +41,11 @@ The backend binds to localhost in this setup and is intended for one user. Outpu
 Run the backend tests from the repo root with `python -m unittest discover -s tests -v` after installing the requirements. They cover sample endpoints and provider contracts using simulated responses.
 
 The MIT license covers DrapeLab code. Modelfy example photos and bundled fonts have separate terms. Font licenses are under `frontend/assets/fonts`.
+
+## Razorpay Test Mode
+
+Set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in the local backend process environment before launching FastAPI. The key ID must start with `rzp_test_`. Open Studio, choose **Buy 10 credits**, and open the hosted test checkout. Complete a simulated Razorpay payment, then click **Check payment**. The backend queries Razorpay for the saved payment link and grants credits only for a matching, fully paid INR order.
+
+A local browser session owns the test orders. The SQLite database in `.drapelab/` records paid orders and counts each order once. These test credits are displayed in Studio and are independent of generation.
+
+For webhook testing with a reachable test endpoint, set a separate `RAZORPAY_WEBHOOK_SECRET`, then configure Razorpay Test Mode to send `payment_link.paid` to `/api/billing/webhook`. The endpoint verifies the raw body signature and shares the same crediting logic as the status check.
