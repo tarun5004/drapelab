@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="shared/site.css">
 <link rel="stylesheet" href="features/studio/shoot.css">
 <script type="module" src="features/studio/shoot.js"></script>
+<script type="module" src="features/billing/checkout.js"></script>
 </head>
 <body>
 <header class="header"><nav class="nav wrap" aria-label="Studio navigation"><a class="brand" href="/">DrapeLab</a><a href="/#studio">Sample gallery</a></nav></header>
@@ -39,6 +40,16 @@
 <h2 id="shots-title">Shot list</h2><p id="estimate" class="hint"></p><div id="shot-list" class="shot-list"></div>
 </section>
 </div>
+<section class="section" aria-labelledby="billing-title">
+<h2 id="billing-title">Test credits</h2>
+<p>Try a ₹99 checkout for 10 test credits. This checkout uses Razorpay Test Mode.</p>
+<div class="actions">
+<button type="button" id="buy-credits" class="button primary">Buy 10 credits</button>
+<a id="checkout-link" class="button secondary" target="_blank" rel="noopener" hidden>Open Razorpay checkout</a>
+<button type="button" id="check-payment" class="button secondary" hidden>Check payment</button>
+</div>
+<p id="billing-status" role="status"></p>
+</section>
 </main>
 </body>
 </html>
